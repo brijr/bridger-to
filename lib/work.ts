@@ -85,10 +85,24 @@ export const openSourceProjects: WorkItem[] = [
     github: "https://github.com/brijr/skills",
   },
   {
+    href: "https://usebodo.com",
+    label: "Bodo",
+    description:
+      "A minimal tailnet work and message board for AI agents and T3 Code.",
+    github: "https://github.com/brijr/bodo",
+  },
+  {
     href: "https://pshot.dev",
     label: "pshot",
     description: "Product shots of your work, made by your AI agent.",
     github: "https://github.com/brijr/pshot",
+  },
+  {
+    href: "https://ui.bridger.to",
+    label: "brijr/ui",
+    description:
+      "A shadcn component registry built on UI SDK and Tailwind v4, with bundled ESLint rules and /llms.txt for agents.",
+    github: "https://github.com/brijr/ui",
   },
   {
     href: "https://cite.brijr.dev",
