@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { CursorArrow } from "@/components/site/cursor-arrow";
 import { formatDate } from "@/lib/mdx";
 import { cn } from "@/lib/utils";
 
@@ -31,15 +31,17 @@ export const Item = ({ slug, title, date, className }: PostItemProps) => {
       )}
     >
       <h3 className="flex min-w-0 flex-1 items-center gap-1.5">
-        <ArrowUpRight
+        <CursorArrow
+          variant="up-right"
           strokeWidth={1.5}
           size={20}
-          className="shrink-0 sm:hidden group-hover:rotate-45 transition-transform duration-400"
+          className="shrink-0 sm:hidden"
         />
-        <ArrowDownRight
+        <CursorArrow
+          variant="down-right"
           strokeWidth={1.5}
           size={20}
-          className="hidden shrink-0 sm:block group-hover:-rotate-45 transition-transform duration-400"
+          className="hidden shrink-0 sm:block"
         />
         <span
           className="min-w-0 truncate sm:overflow-visible sm:whitespace-normal"

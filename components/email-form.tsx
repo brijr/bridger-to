@@ -7,7 +7,7 @@ import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { motion, AnimatePresence, MotionConfig } from "motion/react";
-import { ArrowRight } from "lucide-react";
+import { CursorArrow } from "@/components/site/cursor-arrow";
 
 import useMeasure from "react-use-measure";
 import * as z from "zod";
@@ -135,10 +135,11 @@ export function EmailForm({ label }: { label?: string }) {
                       disabled={isLoading}
                       className="group flex items-center gap-1.5 text-muted-foreground hover:text-primary transition-[color,scale] duration-200 ease-out active:scale-[0.97] disabled:opacity-50 hover:cursor-pointer"
                     >
-                      <ArrowRight
+                      <CursorArrow
+                        variant="right"
                         strokeWidth={1.5}
                         size={16}
-                        className="group-hover:translate-x-0.5 transition-transform duration-400"
+                        className="group-hover:translate-x-0.5 transition-[translate] duration-400"
                       />
                       <span>{isLoading ? "Subscribing..." : "Subscribe"}</span>
                     </button>

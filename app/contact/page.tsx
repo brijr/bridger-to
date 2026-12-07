@@ -1,7 +1,7 @@
 import { Section, Container } from "@/components/ds";
 import { AnimatedContent } from "@/components/site/animated-content";
 import { FeatImage } from "@/components/site/feat-image";
-import { ArrowUpRight } from "lucide-react";
+import { CursorArrow } from "@/components/site/cursor-arrow";
 
 import Beach from "@/public/beach.webp";
 import Link from "next/link";
@@ -63,10 +63,10 @@ const Links = () => {
           rel="me noopener"
           className="flex items-center gap-1.5 hover:text-primary group bg-background p-2 rounded"
         >
-          <ArrowUpRight
+          <CursorArrow
+            variant="up-right"
             strokeWidth={1.5}
             size={20}
-            className="group-hover:rotate-45 transition-transform duration-400"
           />
           {link.label}
         </Link>

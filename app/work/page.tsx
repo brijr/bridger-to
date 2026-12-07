@@ -1,4 +1,5 @@
-import { ArrowUpRight, Github } from "lucide-react";
+import { Github } from "lucide-react";
+import { CursorArrow } from "@/components/site/cursor-arrow";
 import { Section, Container } from "@/components/ds";
 import { AnimatedContent } from "@/components/site/animated-content";
 import { Circle } from "lucide-react";
@@ -45,10 +46,11 @@ function WorkSection({ title, items }: { title: string; items: WorkItem[] }) {
                 target="_blank"
                 className="flex items-center gap-1.5 hover:text-primary group bg-background p-2 rounded flex-1 min-w-0"
               >
-                <ArrowUpRight
+                <CursorArrow
+                  variant="up-right"
                   strokeWidth={1.5}
                   size={20}
-                  className="shrink-0 group-hover:rotate-45 transition-transform duration-400"
+                  className="shrink-0"
                 />
                 <span className="flex items-center gap-1.5 flex-1 min-w-0">
                   {item.label}

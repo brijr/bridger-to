@@ -1,6 +1,6 @@
 import { Section, Container } from "@/components/ds";
 import { AnimatedContent } from "@/components/site/animated-content";
-import { ArrowUpRight } from "lucide-react";
+import { CursorArrow } from "@/components/site/cursor-arrow";
 import Link from "next/link";
 
 import type { Metadata } from "next";
@@ -49,10 +49,10 @@ const ContactLinks = () => {
         href="mailto:bt@wip.is"
         className="flex items-center gap-1.5 hover:text-white/75 group bg-primary text-white px-4 py-2 rounded transition-[color,scale] duration-200 ease-out active:scale-[0.97]"
       >
-        <ArrowUpRight
+        <CursorArrow
+          variant="up-right"
           strokeWidth={1.5}
           size={20}
-          className="group-hover:rotate-45 transition-transform duration-400"
         />
         Email Me
       </Link>
