@@ -8,7 +8,7 @@ export function Subtitle({ className }: { className?: string }) {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <h3 className={cn("text-muted-foreground relative", className)}>
+    <p className={cn("text-muted-foreground relative", className)}>
       <motion.span
         initial={
           prefersReducedMotion
@@ -26,6 +26,6 @@ export function Subtitle({ className }: { className?: string }) {
       >
         {SITE_TAGLINE}
       </motion.span>
-    </h3>
+    </p>
   );
 }

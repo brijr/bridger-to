@@ -1,13 +1,13 @@
 import { mcpServerCard } from "@/lib/agent/documents";
 import { handleMcpRequest } from "@/lib/agent/mcp";
 import {
-  discoveryHeaders,
-  jsonResponse,
+  apiHeaders,
+  apiJsonResponse,
   optionsResponse,
 } from "@/lib/agent/http";
 
 export async function GET() {
-  return jsonResponse(mcpServerCard());
+  return apiJsonResponse(mcpServerCard());
 }
 
 export async function POST(request: Request) {
@@ -23,7 +23,9 @@ export async function POST(request: Request) {
       }),
       {
         status: 400,
-        headers: discoveryHeaders("application/json; charset=utf-8"),
+        headers: apiHeaders("application/json; charset=utf-8", {
+          "Cache-Control": "no-store",
+        }),
       },
     );
   }
@@ -32,13 +34,17 @@ export async function POST(request: Request) {
   if (!response) {
     return new Response(null, {
       status: 202,
-      headers: discoveryHeaders("application/json; charset=utf-8"),
+      headers: apiHeaders("application/json; charset=utf-8", {
+        "Cache-Control": "no-store",
+      }),
     });
   }
 
   return new Response(`${JSON.stringify(response)}\n`, {
     status: 200,
-    headers: discoveryHeaders("application/json; charset=utf-8"),
+    headers: apiHeaders("application/json; charset=utf-8", {
+      "Cache-Control": "no-store",
+    }),
   });
 }
 

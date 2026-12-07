@@ -74,12 +74,13 @@ The \`public\` token is opaque and grants the same access as an unauthenticated 
 
 No \`Authorization\` header is required.
 
-- \`GET ${abs(paths.postsApi)}\` — published posts
-- \`GET ${abs(paths.postsApi)}/{slug}\` — one post
-- \`GET ${abs(paths.health)}\` — health
-- \`POST ${abs(paths.subscribe)}\` — newsletter (\`{ "email": "you@example.com" }\`)
+- \`GET ${abs(paths.postsApiV1)}\` — published posts
+- \`GET ${abs(paths.postsApiV1)}/{slug}\` — one post
+- \`GET ${abs(paths.healthV1)}\` — health
+- \`POST ${abs(paths.subscribeV1)}\` — newsletter (\`{ "email": "you@example.com" }\`)
 - \`POST ${abs(paths.mcp)}\` — MCP Streamable HTTP
 
+Developer portal: ${abs(paths.developers)}
 Human docs: ${abs(paths.docsApi)}
 OpenAPI: ${abs(paths.openapi)}
 

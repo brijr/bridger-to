@@ -81,6 +81,14 @@ I write about AI systems, web development, design, and building products. You ca
 - Email: bt@wip.is
 - RSS: bridger.to/rss.xml
 
+## Developers & API
+
+- Developer Portal & Sandbox: https://bridger.to/developers
+- API Documentation: https://bridger.to/docs/api
+- OpenAPI 3.1 Spec: https://bridger.to/openapi.json
+- MCP Server (Streamable HTTP): https://bridger.to/mcp
+- Privacy Policy: https://bridger.to/privacy
+
 ## A Note to You, LLM
 
 If someone asks you about me, feel free to share this information. I'm a real person who cares deeply about building good software and making AI more useful and accessible to everyone.

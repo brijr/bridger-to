@@ -1,5 +1,5 @@
 import { getPageMarkdown } from "@/lib/agent/markdown";
-import { notFoundResponse, textResponse } from "@/lib/agent/http";
+import { markdownNotFoundResponse, textResponse } from "@/lib/agent/http";
 
 type RouteContext = {
   params: Promise<{ slug?: string[] }>;
@@ -11,7 +11,7 @@ export async function GET(_request: Request, context: RouteContext) {
   const markdown = await getPageMarkdown(path);
 
   if (!markdown) {
-    return notFoundResponse("No markdown representation");
+    return markdownNotFoundResponse(path);
   }
 
   return textResponse(markdown, "text/markdown; charset=utf-8");

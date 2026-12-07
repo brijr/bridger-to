@@ -20,10 +20,14 @@ Bridger Tower is a designer and software engineer writing about applied AI, inte
 - About: https://bridger.to/about
 - Contact: https://bridger.to/contact
 - Work with me: https://bridger.to/work-with-me
+- Developers: https://bridger.to/developers
+- Privacy: https://bridger.to/privacy
 
 ## Machine-readable surfaces
 
 - Markdown pages: send \`Accept: text/markdown\`
+- Developer portal: https://bridger.to/developers
+- API docs: https://bridger.to/docs/api
 - API catalog: https://bridger.to/.well-known/api-catalog
 - OpenAPI: https://bridger.to/openapi.json
 - MCP: https://bridger.to/mcp
@@ -41,12 +45,12 @@ Bridger Tower is a designer and software engineer writing about applied AI, inte
 
 ## APIs
 
-Public JSON APIs (no access token required):
+Public versioned JSON APIs (no access token required, standard RateLimit headers, RFC 9457 errors):
 
-- \`GET /api/posts\` — published essays
-- \`GET /api/posts/{slug}\` — one essay
-- \`GET /api/health\` — health check
-- \`POST /api/subscribe\` — newsletter signup (\`{ "email": "..." }\`)
+- \`GET /api/v1/posts\` — published essays
+- \`GET /api/v1/posts/{slug}\` — one essay
+- \`GET /api/v1/health\` — health check
+- \`POST /api/v1/subscribe\` — newsletter signup (\`{ "email": "..." }\`)
 
 Prefer markdown over HTML when reading pages.
 `;

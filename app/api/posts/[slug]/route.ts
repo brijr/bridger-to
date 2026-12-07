@@ -1,6 +1,10 @@
-import { jsonResponse, notFoundResponse } from "@/lib/agent/http";
+import {
+  apiJsonResponse,
+  notFoundResponse,
+  optionsResponse,
+} from "@/lib/agent/http";
 import { getPostBySlug } from "@/lib/posts";
-import { abs } from "@/lib/site";
+import { abs, paths } from "@/lib/site";
 
 type RouteContext = {
   params: Promise<{ slug: string }>;
@@ -11,13 +15,16 @@ export async function GET(_request: Request, context: RouteContext) {
   const post = getPostBySlug(slug);
 
   if (!post?.published) {
-    return notFoundResponse("Post not found");
+    return notFoundResponse(
+      `Post "${slug}" was not found.`,
+      `${paths.postsApiV1}/${slug}`,
+    );
   }
 
   const markdown =
     "raw" in post && typeof post.raw === "string" ? post.raw : null;
 
-  return jsonResponse({
+  return apiJsonResponse({
     slug: post.slug,
     title: post.title,
     description: post.description ?? "",
@@ -26,4 +33,8 @@ export async function GET(_request: Request, context: RouteContext) {
     url: abs(post.permalink),
     markdown,
   });
+}
+
+export function OPTIONS() {
+  return optionsResponse();
 }

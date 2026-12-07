@@ -1,4 +1,4 @@
-import { ArrowUpRight, ArrowDownRight } from "lucide-react";
+import { CursorArrow } from "@/components/site/cursor-arrow";
 import { Section, Container } from "@/components/ds";
 import { AnimatedContent } from "@/components/site/animated-content";
 import { FeatImage } from "@/components/site/feat-image";
@@ -29,6 +29,12 @@ const personJsonLd = {
   url: SITE_URL,
   description: SITE_BIO,
   jobTitle: "Designer and software engineer",
+  knowsAbout: [
+    "Applied AI",
+    "Design",
+    "Software Engineering",
+    "Human-Computer Interaction",
+  ],
   sameAs: SOCIAL_PROFILES,
 };
 
@@ -62,6 +68,7 @@ export default function HomePage() {
             alt="A photo I took at the Salt Flats in Utah"
           />
           <EmailForm label="Subscribe to my newsletter" />
+          <MetaLinks />
         </AnimatedContent>
       </Container>
     </Section>
@@ -91,15 +98,17 @@ const Links = () => {
             href={link.href}
             className="flex items-center gap-1.5 hover:text-primary group bg-background p-2 rounded"
           >
-            <ArrowUpRight
+            <CursorArrow
+              variant="up-right"
               strokeWidth={1.5}
               size={20}
-              className="sm:hidden group-hover:rotate-45 transition-transform duration-400"
+              className="sm:hidden"
             />
-            <ArrowDownRight
+            <CursorArrow
+              variant="down-right"
               strokeWidth={1.5}
               size={20}
-              className="hidden sm:block group-hover:-rotate-45 transition-transform duration-400"
+              className="hidden sm:block"
             />
             {link.label}
           </Link>
@@ -114,15 +123,41 @@ const Links = () => {
             rel="me noopener"
             className="flex items-center gap-1.5 hover:text-primary group bg-background p-2 rounded"
           >
-            <ArrowUpRight
+            <CursorArrow
+              variant="up-right"
               strokeWidth={1.5}
               size={20}
-              className="group-hover:rotate-45 transition-transform duration-400"
             />
             {link.label}
           </Link>
         ))}
       </div>
     </div>
+  );
+};
+
+const metaLinks = [
+  { href: "/developers", label: "Developers" },
+  { href: "/docs/api", label: "API Docs" },
+  { href: "/privacy", label: "Privacy" },
+  { href: "/rss.xml", label: "RSS" },
+];
+
+const MetaLinks = () => {
+  return (
+    <nav
+      aria-label="Developer and site links"
+      className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground pb-12 sm:pb-4"
+    >
+      {metaLinks.map((link) => (
+        <Link
+          key={link.href}
+          href={link.href}
+          className="hover:text-primary transition-colors"
+        >
+          {link.label}
+        </Link>
+      ))}
+    </nav>
   );
 };

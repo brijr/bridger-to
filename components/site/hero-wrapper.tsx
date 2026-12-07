@@ -7,7 +7,9 @@ import { useEffect, useState } from "react";
 const routeMap: Record<string, { label: string; href: string }> = {
   "/about": { label: "About", href: "/about" },
   "/contact": { label: "Contact", href: "/contact" },
+  "/developers": { label: "Developers", href: "/developers" },
   "/posts": { label: "Posts", href: "/posts" },
+  "/privacy": { label: "Privacy", href: "/privacy" },
   "/work": { label: "Work", href: "/work" },
   "/work-with-me": { label: "Work with me", href: "/work-with-me" },
 };

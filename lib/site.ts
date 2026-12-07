@@ -3,7 +3,8 @@ export const SITE_URL = (
 ).replace(/\/$/, "");
 
 export const SITE_NAME = "Bridger Tower";
-export const SITE_VERSION = "0.1.0";
+export const SITE_VERSION = "1.0.0";
+export const API_VERSION = "1";
 export const CONTACT_EMAIL = "bt@wip.is";
 
 // Short positioning line, used wherever a one-line descriptor appears.
@@ -34,6 +35,8 @@ export const paths = {
   home: "/",
   about: "/about",
   contact: "/contact",
+  developers: "/developers",
+  privacy: "/privacy",
   posts: "/posts",
   work: "/work",
   workWithMe: "/work-with-me",
@@ -51,8 +54,11 @@ export const paths = {
   authMd: "/auth.md",
   mcp: "/mcp",
   health: "/api/health",
+  healthV1: "/api/v1/health",
   postsApi: "/api/posts",
+  postsApiV1: "/api/v1/posts",
   subscribe: "/api/subscribe",
+  subscribeV1: "/api/v1/subscribe",
   bookmark: "/api/bookmark",
   postTitle: "/api/post-title",
   docsApi: "/docs/api",

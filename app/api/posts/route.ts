@@ -1,4 +1,4 @@
-import { jsonResponse } from "@/lib/agent/http";
+import { apiJsonResponse, optionsResponse } from "@/lib/agent/http";
 import { getAllPosts } from "@/lib/posts";
 import { abs } from "@/lib/site";
 
@@ -12,5 +12,9 @@ export function GET() {
     url: abs(post.permalink),
   }));
 
-  return jsonResponse({ posts });
+  return apiJsonResponse({ posts });
+}
+
+export function OPTIONS() {
+  return optionsResponse();
 }

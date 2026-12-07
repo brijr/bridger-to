@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
+import { apiDocsMarkdown } from "@/lib/agent/documents";
 import { getAllPosts, getPostBySlug } from "@/lib/posts";
 import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from "@/lib/site";
 import { workSections } from "@/lib/work";
@@ -87,6 +88,29 @@ I work on projects, retainers, and advisory engagements.
 `;
     case "/posts":
       return postsIndexMarkdown();
+    case "/developers":
+      return apiDocsMarkdown();
+    case "/privacy":
+      return `# Privacy Policy — ${SITE_NAME}
+
+${SITE_URL} collects as little personal data as possible. No advertising trackers, no cross-site cookies, and no data resale.
+
+## Analytics
+
+${SITE_URL} uses Vercel Analytics for aggregate page view and performance metrics without third-party tracking cookies.
+
+## Newsletter
+
+If you subscribe to the newsletter via the site or \`POST /api/v1/subscribe\`, your email is processed by Loops to send new essays and updates. You can unsubscribe at any time or email ${CONTACT_EMAIL} to request deletion.
+
+## Public APIs & MCP
+
+The public REST APIs, Markdown endpoints, and MCP server require no authentication. Standard hosting logs may be temporarily retained for reliability, rate limiting, and abuse prevention.
+
+## Contact
+
+Privacy questions or deletion requests: ${CONTACT_EMAIL}
+`;
     default:
       return null;
   }
