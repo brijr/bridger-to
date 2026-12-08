@@ -1,0 +1,80 @@
+---
+title: "My Agent Setup"
+description: "A high-level look at how I run coding agents across a personal tailnet, and how the way I work with them has changed."
+date: "2026-12-08"
+published: true
+---
+
+Over the last few months, I've spent almost as much time building the environment around my agents as writing code myself.
+
+Most frontier models are capable enough to build the feature now. At this point, the harder problem is running a bunch of agents across projects without losing track of everything.
+
+This is a high-level look at the setup I'm running right now. It will probably look different in a couple months, since everything keeps moving, but this is the first version that actually feels calm.
+
+![High-level overview of the personal agent setup across Tailscale, T3 Code, Aside, Gui, and Bodo](/images/agent-setup/setup-overview.webp)
+
+## Build your own little cloud
+
+The base layer is a personal [Tailscale](https://tailscale.com) tailnet connecting the machines in my office: a Mac Studio as the main hub, a few laptops, and a Mac Mini for offloading heavier runs.
+
+Once everything lives on the same tailnet, it stops feeling like separate computers and starts feeling like your own little cloud. You can add a machine to the network and your agents can reach it over SSH and run work there.
+
+Because my phone is on the same tailnet, I don't have to be at my desk to check in or unblock something. And down the road, if local models get good enough, dropping one high-RAM machine onto the network gives every device you own local AI automatically.
+
+## One place to orchestrate
+
+For a while I ran everything out of raw terminals, and I still like terminal multiplexers for quick one-off work. Once you're running several projects in parallel, though, a plain terminal starts to feel limiting. Sometimes you want to drop in a screenshot, look at a short recording, or let agents share context with each other instead of stitching panes together by hand.
+
+I use T3 Code as the central hub across my machines. Each project gets its own orchestrator thread, and I keep one general agent on my main machine that can see across projects and route work where it belongs.
+
+Instead of opening a repo and babysitting a thread myself, I mostly hand off the goal and let the orchestrator spin up subagents and keep moving.
+
+## The three pieces I had to add
+
+Once the orchestration layer was in place, three gaps kept slowing me down: browser work, visual UI polish, and keeping track of what was waiting on me.
+
+### Browser access ([Aside](https://aside.com))
+
+A lot of real work hits a logged-in website or a tool without a clean API. Connecting a real browser over MCP lets agents handle that friction without constantly asking me to log in or click through a dashboard.
+
+![Aside agentic browser](/images/agent-setup/aside.webp)
+
+### Visual feedback ([Gui](https://usegui.com))
+
+Agents are great at backend logic, but for frontend work I still want to see the app, click around, and point at what feels off. I built Gui to open local or remote previews across the tailnet, leave visual notes directly on the interface, and send that feedback straight back to whichever agent is working on it.
+
+![Gui showing inline UI feedback and a before/after diff](/images/agent-setup/gui.webp)
+
+### One inbox ([Bodo](https://usebodo.com))
+
+When you have 15 or 20 threads going, things get lost. An agent asks a quick question and sits idle for an hour because you didn't happen to click into that tab. So I built Bodo, a minimal open-source board on my tailnet. Agents post what they're working on, log when they finish, and ping my phone only when they actually need a decision from me.
+
+![Bodo showing pending agent questions on an iPhone](/images/agent-setup/bodo.webp)
+
+## How the work actually runs
+
+Tools aside, the biggest shift for me has been how I hand off work.
+
+### End states instead of tiny tasks
+
+Earlier this year I broke features into dozens of granular tickets. I stopped doing that. It turns into task hell where the agent invents its own shorthand and you spend more time decoding its task list than checking the product.
+
+Now I spend time upfront on the plan, ask the agent to walk me through the user journey so we catch bad assumptions early, and then let it run until it's done or needs a human call.
+
+### Background loops and weekend audits
+
+A lot of the value comes from agents running quietly in the background: watching logs for errors, reviewing PRs, checking UI drift, and picking up user feedback from whatever simple place people actually use. Half the time, a plain Google Doc beats a fancy feedback widget.
+
+On Fridays I'll often kick off module-by-module audits across a repo while nobody is using it. Security, flaky flows, slow queries, UI consistency. I also pull ideas straight out of engineering books and have agents check my codebases for them. By Monday, the repo is usually cleaner than I left it.
+
+### Deep modules for human context
+
+The real limit now is just how much context one person can keep in their head.
+
+Organizing apps into deep modules with clear inputs and outputs helps on both sides. Agents stay scoped, I can still reason about the whole system without reading every line, and it's much easier to explain how things work to non-technical people.
+
+## What I care about now
+
+Raw coding benchmarks matter less to me than they used to. Most frontier models can build the thing. What actually makes a difference day to day is how well a model follows instructions, how cleanly it communicates, and whether it avoids over-engineering things you didn't ask for.
+
+People keep debating whether this is a "software factory" or "software gardening." Gardening sounds a little cheesy, but it's closer to how it actually feels. You set up the environment, keep the structure healthy, prune what gets messy, and mostly try to stay out of the way while things grow.
