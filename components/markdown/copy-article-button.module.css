@@ -1,0 +1,23 @@
+/* Keep the kit's control tokens local to the article action. */
+.copy {
+  --radius: 0.5rem;
+  --card: var(--background);
+  --ring: var(--foreground);
+  --duration-state: 150ms;
+  --easing-state: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --easing-enter: cubic-bezier(0.32, 0.72, 0, 1);
+  --elevation-control: 0 1px 2px rgb(0 0 0 / 0.05);
+  transition-duration: var(--duration-state);
+  transition-timing-function: var(--easing-state);
+}
+
+:global(.dark) .copy {
+  --elevation-control: 0 0 #0000;
+}
+
+@supports (corner-shape: superellipse(1.25)) {
+  .copy {
+    --action-radius-scale: 1.15;
+    corner-shape: superellipse(1.25);
+  }
+}

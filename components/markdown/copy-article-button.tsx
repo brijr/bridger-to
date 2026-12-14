@@ -1,48 +1,36 @@
 "use client";
 
-import { useState } from "react";
-import { Copy, Check } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
+import { CopyButton } from "@/components/brijr/copy-button";
+import styles from "./copy-article-button.module.css";
+
+class ArticleContentError extends Error {}
+
+function readArticle() {
+  const article = document.querySelector("article");
+  if (!article) throw new ArticleContentError("Article not found");
+
+  const text = article.innerText || article.textContent || "";
+  if (!text.trim()) throw new ArticleContentError("No content to copy");
+  return text;
+}
 
 export function CopyArticleButton() {
-  const [hasCopied, setHasCopied] = useState(false);
-
-  const copyArticleText = async () => {
-    try {
-      // Find the article element
-      const article = document.querySelector("article");
-      if (!article) {
-        toast.error("Article not found");
-        return;
-      }
-
-      // Extract text content from the article
-      const text = article.innerText || article.textContent || "";
-
-      if (!text.trim()) {
-        toast.error("No content to copy");
-        return;
-      }
-
-      await navigator.clipboard.writeText(text);
-      setHasCopied(true);
-      toast.success("Article copied to clipboard");
-      setTimeout(() => setHasCopied(false), 2000);
-    } catch (error) {
-      console.error("Failed to copy text: ", error);
-      toast.error("Failed to copy article");
-    }
-  };
-
   return (
-    <Button
+    <CopyButton
+      className={styles.copy}
       variant="outline"
-      size="icon"
-      onClick={copyArticleText}
-      aria-label="Copy article text"
-    >
-      {hasCopied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-    </Button>
+      size="icon-lg"
+      label="Copy article text"
+      value={readArticle}
+      copiedLabel="Article copied to clipboard"
+      failedLabel="Failed to copy article"
+      onFeedback={(status, message, error) => {
+        const notify = status === "copied" ? toast.success : toast.error;
+        notify(error instanceof ArticleContentError ? error.message : message, {
+          id: "article-copy",
+        });
+      }}
+    />
   );
 }
