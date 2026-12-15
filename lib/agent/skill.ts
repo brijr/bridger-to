@@ -41,7 +41,7 @@ Bridger Tower is a designer and software engineer writing about applied AI, inte
 - Email: bt@wip.is
 - Schedule: https://cal.com/brijr/30min
 - GitHub: https://github.com/brijr
-- X: https://x.com/bridgertower
+- X: https://x.com/bridgerto
 
 ## APIs
 

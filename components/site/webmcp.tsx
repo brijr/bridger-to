@@ -93,7 +93,7 @@ function tools(): WebMcpTool[] {
       execute: () => ({
         email: "bt@wip.is",
         schedule: "https://cal.com/brijr/30min",
-        x: "https://x.com/bridgertower",
+        x: "https://x.com/bridgerto",
         github: "https://github.com/brijr",
       }),
     },

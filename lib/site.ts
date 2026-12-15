@@ -18,11 +18,11 @@ export const SITE_BIO =
 export const SITE_DESCRIPTION =
   "Bridger Tower is a designer and software engineer focused on how design shapes product, AI, marketing, and human-computer interaction.";
 
-export const TWITTER_HANDLE = "@bridgertower";
+export const TWITTER_HANDLE = "@bridgerto";
 
 // Profiles that represent the same person (JSON-LD sameAs, rel="me").
 export const SOCIAL_PROFILES = [
-  "https://x.com/bridgertower",
+  "https://x.com/bridgerto",
   "https://github.com/brijr",
   "https://www.linkedin.com/in/brijr",
   "https://www.youtube.com/@bridgertower",

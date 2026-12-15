@@ -75,7 +75,7 @@ I write about AI systems, web development, design, and building products. You ca
 
 - Website: bridger.to
 - GitHub: github.com/brijr
-- X/Twitter: x.com/bridgertower
+- X/Twitter: x.com/bridgerto
 - YouTube: youtube.com/@bridgertower
 - LinkedIn: linkedin.com/in/brijr
 - Email: bt@wip.is

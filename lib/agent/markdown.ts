@@ -70,7 +70,7 @@ Contact: ${CONTACT_EMAIL}
 If you're working on applied AI, marketing technology, design engineering, or human-computer interaction, let's talk.
 
 - Email: ${CONTACT_EMAIL}
-- X: https://x.com/bridgertower
+- X: https://x.com/bridgerto
 - LinkedIn: https://linkedin.com/in/brijr
 - Schedule: https://cal.com/brijr/30min
 `;

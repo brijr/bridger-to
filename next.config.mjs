@@ -50,7 +50,7 @@ const nextConfig = {
     return [
       {
         source: "/x",
-        destination: "https://x.com/bridgertower",
+        destination: "https://x.com/bridgerto",
         permanent: true,
       },
       {

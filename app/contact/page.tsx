@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 const externalLinks = [
-  { href: "https://x.com/bridgertower", label: "X" },
+  { href: "https://x.com/bridgerto", label: "X" },
   { href: "https://linkedin.com/in/brijr", label: "LinkedIn" },
 ];
 
