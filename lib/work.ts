@@ -25,13 +25,15 @@ export const building: WorkItem[] = [
 ];
 
 export const clients: WorkItem[] = [
-  { href: "https://vercel.com", label: "Vercel" },
+  { href: "https://vercel.com/academy", label: "Vercel" },
   { href: "https://browserbase.com", label: "Browserbase" },
   { href: "https://supermetal.io", label: "Supermetal" },
   { href: "https://julius.ai", label: "Julius" },
-  { href: "https://laravel.com", label: "Laravel" },
+  { href: "https://laravel.com/nightwatch", label: "Laravel" },
   { href: "https://matter-os.com", label: "MatterOS" },
   { href: "https://filelogic.ai", label: "File Logic" },
+  { href: "https://swyftfin.com", label: "SwyftFin" },
+  { href: "https://noon.design", label: "Noon" },
   { href: "https://tackle.io", label: "Tackle.io" },
   { href: "https://outr.ai", label: "Outr" },
   { href: "https://getpayve.com/", label: "Payve" },
@@ -39,6 +41,7 @@ export const clients: WorkItem[] = [
   { href: "https://advocatemedia.com/", label: "Advocate Media" },
   { href: "https://strivepharmacy.com", label: "Strive" },
   { href: "https://rxvortex.com", label: "RxVortex" },
+  { href: "https://ampry.com", label: "Ampry" },
 ];
 
 // Ordered by relevance: active projects with the most use first, then newer
@@ -52,7 +55,7 @@ export const openSourceProjects: WorkItem[] = [
     github: "https://github.com/9d8dev/next-wp",
   },
   {
-    href: "https://github.com/brijr/iris",
+    href: "https://iris.bridger.to",
     label: "Iris",
     description:
       "Screenshots of live websites. Minimal interface, powerful engine.",
@@ -73,7 +76,7 @@ export const openSourceProjects: WorkItem[] = [
     github: "https://github.com/brijr/craft",
   },
   {
-    href: "https://ds.brijr.dev",
+    href: "https://ds.bridger.to",
     label: "ds",
     description: "One CSS file for typography, spacing, and layout.",
     github: "https://github.com/brijr/ds",
@@ -185,6 +188,10 @@ export const ventures: WorkItem[] = [
     href: "https://wip.is",
     label: "Work In Progress",
     github: "https://github.com/wipis/wip-is",
+  },
+  {
+    href: "https://ctrlaltgrowth.com",
+    label: "Ctrl Alt Growth",
   },
   {
     href: "https://9d8.dev",

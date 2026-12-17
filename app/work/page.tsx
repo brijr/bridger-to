@@ -40,7 +40,10 @@ function WorkSection({ title, items }: { title: string; items: WorkItem[] }) {
       <div className="grid gap-0.5 bg-muted dark:bg-muted/50 p-0.5 rounded">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-0.5">
           {items.map((item) => (
-            <div key={item.href} className="flex items-stretch gap-0.5">
+            <div
+              key={item.href}
+              className="flex items-stretch gap-0.5 sm:last:odd:col-span-2"
+            >
               <Link
                 href={item.href}
                 target="_blank"
