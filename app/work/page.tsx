@@ -34,15 +34,23 @@ export default function WorkPage() {
 }
 
 function WorkSection({ title, items }: { title: string; items: WorkItem[] }) {
+  // Highlighted projects span both columns. Pair up the remaining rows.
+  const pairedCount = items.filter((item) => !item.highlight).length;
+  const singleLast = pairedCount % 2 === 1;
+
   return (
     <div className="space-y-2">
       <h3 className="text-muted-foreground text-[0.8rem]">{title}</h3>
       <div className="grid gap-0.5 bg-muted dark:bg-muted/50 p-0.5 rounded">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-0.5">
+        <div className="grid grid-cols-1 gap-0.5 sm:grid-cols-2">
           {items.map((item) => (
             <div
               key={item.href}
-              className="flex items-stretch gap-0.5 sm:last:odd:col-span-2"
+              className={`flex items-stretch gap-0.5 ${
+                item.highlight || (singleLast && item === items.at(-1))
+                  ? "sm:col-span-2"
+                  : ""
+              }`}
             >
               <Link
                 href={item.href}
@@ -57,6 +65,11 @@ function WorkSection({ title, items }: { title: string; items: WorkItem[] }) {
                 />
                 <span className="flex items-center gap-1.5 flex-1 min-w-0">
                   {item.label}
+                  {item.highlight && (
+                    <span className="ml-auto text-sm text-muted-foreground">
+                      {item.highlight}
+                    </span>
+                  )}
                   {item.wip && (
                     <span className="ml-auto mr-0.5 text-xs text-muted-foreground flex items-center gap-1.5">
                       <Circle size={6} /> WIP

@@ -5,12 +5,20 @@ export type WorkItem = {
   href: string;
   label: string;
   description?: string;
+  highlight?: string;
   github?: string;
   wip?: boolean;
   archived?: boolean;
 };
 
 export const building: WorkItem[] = [
+  {
+    href: "https://ui.bridger.to",
+    label: "brijr/ui",
+    highlight: "React components",
+    description: "Accessible React components you can copy into your app.",
+    github: "https://github.com/brijr/ui",
+  },
   {
     href: "https://usegui.com",
     label: "Gui",
@@ -99,13 +107,6 @@ export const openSourceProjects: WorkItem[] = [
     label: "pshot",
     description: "Product shots of your work, made by your AI agent.",
     github: "https://github.com/brijr/pshot",
-  },
-  {
-    href: "https://ui.bridger.to",
-    label: "brijr/ui",
-    description:
-      "A shadcn component registry built on UI SDK and Tailwind v4, with bundled ESLint rules and /llms.txt for agents.",
-    github: "https://github.com/brijr/ui",
   },
   {
     href: "https://cite.brijr.dev",
