@@ -13,13 +13,6 @@ export type WorkItem = {
 
 export const building: WorkItem[] = [
   {
-    href: "https://ui.bridger.to",
-    label: "brijr/ui",
-    highlight: "React components",
-    description: "Accessible React components you can copy into your app.",
-    github: "https://github.com/brijr/ui",
-  },
-  {
     href: "https://usegui.com",
     label: "Gui",
     description: "An open-source agent harness for design.",
@@ -55,6 +48,13 @@ export const clients: WorkItem[] = [
 // Ordered by relevance: active projects with the most use first, then newer
 // active tools, then older projects, then archived ones.
 export const openSourceProjects: WorkItem[] = [
+  {
+    href: "https://ui.bridger.to",
+    label: "brijr/ui",
+    highlight: "React components",
+    description: "Accessible React components you can copy into your app.",
+    github: "https://github.com/brijr/ui",
+  },
   {
     href: "https://next-wp.com",
     label: "Next WP",
