@@ -55,12 +55,12 @@ const nextConfig = {
       },
       {
         source: "/yt",
-        destination: "https://youtube.com/@bridgertower",
+        destination: "https://www.youtube.com/@bridgerto",
         permanent: true,
       },
       {
         source: "/youtube",
-        destination: "https://youtube.com/@bridgertower",
+        destination: "https://www.youtube.com/@bridgerto",
         permanent: true,
       },
       {

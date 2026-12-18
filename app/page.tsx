@@ -48,7 +48,7 @@ const internalLinks = [
 const externalLinks = [
   { href: "https://x.com/bridgerto", label: "X" },
   { href: "https://github.com/brijr", label: "GitHub" },
-  { href: "https://youtube.com/@bridgertower", label: "YouTube" },
+  { href: "https://www.youtube.com/@bridgerto", label: "YouTube" },
   { href: "https://linkedin.com/in/brijr", label: "LinkedIn" },
 ];
 

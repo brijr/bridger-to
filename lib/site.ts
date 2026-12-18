@@ -25,7 +25,7 @@ export const SOCIAL_PROFILES = [
   "https://x.com/bridgerto",
   "https://github.com/brijr",
   "https://www.linkedin.com/in/brijr",
-  "https://www.youtube.com/@bridgertower",
+  "https://www.youtube.com/@bridgerto",
   "https://wip.is",
 ] as const;
 

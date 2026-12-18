@@ -201,7 +201,7 @@ export const ventures: WorkItem[] = [
 ];
 
 export const content: WorkItem[] = [
-  { href: "https://youtube.com/@bridgertower", label: "YouTube" },
+  { href: "https://www.youtube.com/@bridgerto", label: "YouTube" },
   { href: "https://shipgtm.com", label: "Ship GTM" },
 ];
 
