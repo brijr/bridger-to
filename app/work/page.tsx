@@ -34,9 +34,8 @@ export default function WorkPage() {
 }
 
 function WorkSection({ title, items }: { title: string; items: WorkItem[] }) {
-  // Highlighted projects span both columns. Pair up the remaining rows.
-  const pairedCount = items.filter((item) => !item.highlight).length;
-  const singleLast = pairedCount % 2 === 1;
+  // With an odd count, the last row spans both columns so there's no gap.
+  const singleLast = items.length % 2 === 1;
 
   return (
     <div className="space-y-2">
@@ -47,9 +46,7 @@ function WorkSection({ title, items }: { title: string; items: WorkItem[] }) {
             <div
               key={item.href}
               className={`flex items-stretch gap-0.5 ${
-                item.highlight || (singleLast && item === items.at(-1))
-                  ? "sm:col-span-2"
-                  : ""
+                singleLast && item === items.at(-1) ? "sm:col-span-2" : ""
               }`}
             >
               <Link
