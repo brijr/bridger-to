@@ -62,19 +62,9 @@ function WorkSection({ title, items }: { title: string; items: WorkItem[] }) {
                 />
                 <span className="flex items-center gap-1.5 flex-1 min-w-0">
                   {item.label}
-                  {item.highlight && (
-                    <span className="ml-auto text-sm text-muted-foreground">
-                      {item.highlight}
-                    </span>
-                  )}
                   {item.wip && (
                     <span className="ml-auto mr-0.5 text-xs text-muted-foreground flex items-center gap-1.5">
                       <Circle size={6} /> WIP
-                    </span>
-                  )}
-                  {item.archived && (
-                    <span className="ml-auto mr-0.5 text-xs text-muted-foreground">
-                      Archived
                     </span>
                   )}
                 </span>

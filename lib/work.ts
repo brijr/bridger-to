@@ -5,7 +5,6 @@ export type WorkItem = {
   href: string;
   label: string;
   description?: string;
-  highlight?: string;
   github?: string;
   wip?: boolean;
   archived?: boolean;
@@ -51,7 +50,6 @@ export const openSourceProjects: WorkItem[] = [
   {
     href: "https://ui.bridger.to",
     label: "brijr/ui",
-    highlight: "React components",
     description: "Accessible React components you can copy into your app.",
     github: "https://github.com/brijr/ui",
   },
