@@ -753,7 +753,7 @@ function paint() {
   }
   // Only the part of the page the shapes and their rings can reach.
   gl.disable(gl.SCISSOR_TEST); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.SCISSOR_TEST)
-  const on = [f, [W - 44, H - FLOOR - 44, W, H - FLOOR], ...flying.map(edges), ...(coming ? [[coming.l.to, coming.t.x - 12, Math.max(coming.r.x, coming.l.to + 58), coming.b.x]] : []), ...(old.length ? [[0, 0, W, H]] : [])], out = (pulses.length || ray.x > 0 ? REACH : 30) * unit
+  const on = [f, [W - 44, H - FLOOR - 44, W, H - FLOOR], ...flying.map(edges), ...(coming ? [[coming.l.to, coming.t.x - 12, Math.max(coming.r.x, coming.l.to + 58), coming.b.x]] : []), ...(old.length ? [[0, 0, W, H]] : [])], out = (pulses.length || ray.x > 0 ? REACH * 1.4 : 30) * unit   // rings travel further where shapes share an outline, and a cut would show
   const x0 = Math.max(0, Math.floor((origin[0] + Math.min(...on.map(e => e[0])) * unit - out) * dpr)), x1 = Math.min(w, Math.ceil((origin[0] + Math.max(...on.map(e => e[2])) * unit + out) * dpr))
   const y0 = Math.max(0, Math.floor((origin[1] + Math.min(...on.map(e => e[1])) * unit - out) * dpr)), y1 = Math.min(h, Math.ceil((origin[1] + Math.max(...on.map(e => e[3])) * unit + out) * dpr))
   gl.scissor(x0, h - y1, Math.max(0, x1 - x0), Math.max(0, y1 - y0)); gl.drawArrays(gl.TRIANGLES, 0, 3)
