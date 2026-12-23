@@ -46,6 +46,12 @@ const nextConfig = {
       },
     ];
   },
+  async rewrites() {
+    return [
+      // A page of its own, outside the site layout: public/liquid.html.
+      { source: "/liquid", destination: "/liquid.html" },
+    ];
+  },
   async redirects() {
     return [
       {
