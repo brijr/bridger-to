@@ -90,15 +90,6 @@ I work on projects, retainers, and advisory engagements.
       return postsIndexMarkdown();
     case "/developers":
       return apiDocsMarkdown();
-    case "/liquid":
-      return `# Liquid chat
-
-A chat box made of liquid. Every letter makes a wave, sending tears off a drop, and your voice shakes it.
-
-The box, the send button and the message leaving it are one shape, drawn by a shader. The text on top is normal HTML. It is one file with no libraries, so view source to see how it works.
-
-Open it in a browser: ${SITE_URL}/liquid
-`;
     case "/privacy":
       return `# Privacy Policy — ${SITE_NAME}
 

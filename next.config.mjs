@@ -46,12 +46,6 @@ const nextConfig = {
       },
     ];
   },
-  async rewrites() {
-    return [
-      // A page of its own, outside the site layout: public/liquid.html.
-      { source: "/liquid", destination: "/liquid.html" },
-    ];
-  },
   async redirects() {
     return [
       {
@@ -92,6 +86,11 @@ const nextConfig = {
       {
         source: "/feed.xml",
         destination: "/rss.xml",
+        permanent: true,
+      },
+      {
+        source: "/liquid",
+        destination: "https://hci.design/liquid",
         permanent: true,
       },
       {
