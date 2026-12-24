@@ -279,14 +279,16 @@ function fit() {
 /* ---------- Typing ---------- */
 let typed = null, acting = false
 const fresh = () => ({ from: performance.now(), keys: 0, cuts: 0, pasted: false })
-// Name a color and the button dips in it.
+// Name a color and the button dips in it. The browser's own red is neon, so this page brings one as strong as its blue.
+const RED = '#e5231f'
 const NOT_A_COLOR = /^(canvas\w*|link\w*|visited\w*|active\w*|button\w*|field\w*|highlight\w*|selected\w*|mark\w*|graytext|accent\w*|appworkspace|background|caption\w*|inactive\w*|info\w*|menu\w*|scrollbar|threed\w*|window\w*|transparent|currentcolor|inherit|initial|unset|revert\w*)$/i
 function dip(words) {
   const name = (words.match(/#[0-9a-f]{3,8}\b|[a-z]+/gi) ?? []).findLast(w => CSS.supports('color', w) && !NOT_A_COLOR.test(w) && contrast(rgb(w), page.bg) > 1.35) ?? null
   if (name === inkName) return; inkName = name
+  const ink = /^red$/i.test(name) ? RED : name
   if (dye.run.x > .5) { dye.from = dye.to; dye.was = getComputedStyle(chat).getPropertyValue('--on') }
-  dye.to = name ? rgb(name) : page.ink; dye.run.x = dye.run.v = 0; dye.run.to = 1
-  if (name) { chat.style.setProperty('--ink', name); chat.style.setProperty('--on', contrast(dye.to, [1, 1, 1]) >= 3 ? '#fff' : '#111') } else { chat.style.removeProperty('--ink'); chat.style.removeProperty('--on') }
+  dye.to = name ? rgb(ink) : page.ink; dye.run.x = dye.run.v = 0; dye.run.to = 1
+  if (name) { chat.style.setProperty('--ink', ink); chat.style.setProperty('--on', contrast(dye.to, [1, 1, 1]) >= 3 ? '#fff' : '#111') } else { chat.style.removeProperty('--ink'); chat.style.removeProperty('--on') }
   if (name) { pulse(1); tell('color') }
   wake()
 }
@@ -316,7 +318,7 @@ const hug = li => { li.style.width = ''; li.style.width = tight(li.firstChild) +
 function send(how = { by: 'keys', ...typed }) {
   const words = (how.words ?? text.value).trim(); if (!words) return
   const li = bubble('me', words), spoken = mode === 'talk'
-  li.style.setProperty('--ink', inkName ?? ''); if (inkName) { li.style.setProperty('--on', chat.style.getPropertyValue('--on')) } else li.style.removeProperty('--ink')
+  if (inkName) for (const k of ['--ink', '--on']) li.style.setProperty(k, chat.style.getPropertyValue(k))
   const m = { li, y: spring(0, .34), l: feel(field.l, .4, .86), t: feel(field.t, .36, .8), r: feel(field.r, .36, .86), b: feel(field.b, .48, .74), wave: field.wave, wet: spring(spoken ? dye.run.x : 0, .4), base: spoken ? dye.from : page.quiet, ink: dye.to, named: !!inkName, from: { x: W - 22, y: H - FLOOR - 22 }, start: field.t.x, cut: false }
   m.wet.to = 1
   const rising = flying.filter(m => !m.falling); if (rising.length > 2) land(rising[0])
@@ -371,7 +373,7 @@ async function say(words) {
 }
 
 /* ---------- Talking ---------- */
-const SAMPLE = [['make', .06], ['it', .3], ['feel', .46], ['like', .78], ['water', 1.05], ['but', 1.85], ['tomato', 2.1]], BEATS = [[.1, .7], [.32, .5], [.52, .85], [.82, .6], [1.1, 1], [1.32, .55], [1.88, .55], [2.14, .5], [2.36, 1], [2.6, .7]]
+const SAMPLE = [['make', .06], ['it', .3], ['feel', .46], ['like', .78], ['water', 1.05], ['but', 1.85], ['red', 2.1]], BEATS = [[.1, .7], [.32, .5], [.52, .85], [.82, .6], [1.1, 1], [1.32, .55], [1.88, .55], [2.16, 1], [2.32, .5]]
 let ear = null
 function heard(words) {   // keep the words that haven't changed, fade in the rest
   const now = words.trim().split(/\s+/).filter(Boolean), old = [...said.children]
@@ -380,7 +382,7 @@ function heard(words) {   // keep the words that haven't changed, fade in the re
 }
 const listening = () => ({ from: performance.now(), rang: clock, loud: [], sound: 0, quietSince: 0, level: () => 0, stop: [] })
 async function sample(me, count = SAMPLE.length, how) {
-  const from = clock, at = () => (clock - from) / 1000 - .35, over = SAMPLE[count]?.[1] ?? 3.1
+  const from = clock, at = () => (clock - from) / 1000 - .35, over = SAMPLE[count]?.[1] ?? 2.9
   me.live = true; me.by = 'sample'; me.how = how; hint.textContent = 'Sample voice'; fit()
   me.level = () => { const t = at(); return Math.min(1, BEATS.reduce((a, [b, high]) => b < over ? a + high * Math.exp(-(((t - b) / .08) ** 2)) : a, 0)) * (.84 + .16 * Math.sin(t * 57)) }
   for (let i = 0; i <= count; i++) { if (i) heard(SAMPLE.slice(0, i).map(w => w[0]).join(' ')); await wait(((i < count ? SAMPLE[i][1] : over) + .12 - at()) * 1000); if (ear !== me) return }
@@ -451,8 +453,8 @@ const acts = {
     ear = listening(); ear.show = true; mode = 'talk'; field.wet.to = 1; await sample(ear, 5, { by: 'show', answer: 'Loud and clear.' }); await answered(on)   // a sample voice, never your mic
   },
   async color(on) {
-    tell('color'); await wait(350); await write('now make it tomato', on); await wait(700); if (!on()) return
-    send({ by: 'show', answer: 'Tomato it is.' }); await answered(on)
+    tell('color'); await wait(350); await write('now make it red', on); await wait(700); if (!on()) return
+    send({ by: 'show', answer: 'Red it is.' }); await answered(on)
   },
   async back(on) {   // leaves you with an empty chat
     if (!gl) return; await wait(500); if (!on()) return
